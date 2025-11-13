@@ -1,6 +1,3 @@
-/* =========================
-   VARIABLES & RESET
-========================= */
 :root {
     --bg: #0f1724;
     --card: rgba(255, 255, 255, 0.04);
@@ -37,10 +34,6 @@ body {
     padding: 24px;
     -webkit-font-smoothing: antialiased;
 }
-
-/* =========================
-   CONTAINER
-========================= */
 .container {
     max-width: var(--max-width);
     margin: 0 auto;
@@ -49,9 +42,7 @@ body {
     gap: 20px;
 }
 
-/* =========================
-   HEADER
-========================= */
+
 .header {
     display: flex;
     align-items: center;
@@ -89,9 +80,7 @@ body {
     border-color: rgba(255, 255, 255, 0.12);
 }
 
-/* =========================
-   PANELS
-========================= */
+
 .panel {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
     border-radius: var(--radius);
@@ -104,9 +93,7 @@ body {
     display: none;
 }
 
-/* =========================
-   HERO & AUTH
-========================= */
+
 .hero {
     padding: 10px 0 18px;
 }
@@ -151,9 +138,7 @@ body {
     min-width: 200px;
 }
 
-/* =========================
-   BUTTONS
-========================= */
+
 button {
     cursor: pointer;
     font-weight: 600;
@@ -179,9 +164,7 @@ button {
     color: var(--muted);
 }
 
-/* =========================
-   FEATURES
-========================= */
+
 .features {
     display: flex;
     gap: 12px;
@@ -201,9 +184,7 @@ button {
     margin-bottom: 6px;
 }
 
-/* =========================
-   DASHBOARD TOPBAR
-========================= */
+
 .topbar {
     display: flex;
     align-items: center;
@@ -242,9 +223,7 @@ button {
     color: var(--muted);
 }
 
-/* =========================
-   MOTIVATION CARD
-========================= */
+
 .motivation-card {
     margin-top: 14px;
     background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
@@ -264,9 +243,7 @@ button {
     margin-top: 6px;
 }
 
-/* =========================
-   STUDENT VIEW
-========================= */
+
 .role-card {
     padding: 12px;
     border-radius: 10px;
@@ -312,9 +289,7 @@ button {
     color: inherit;
 }
 
-/* =========================
-   BOOKING CARD
-========================= */
+
 .booking-card {
     margin-top: 12px;
     padding: 12px;
@@ -333,9 +308,7 @@ button {
     margin: 8px 0;
 }
 
-/* =========================
-   APPOINTMENTS LIST
-========================= */
+
 .appointments-section {
     margin-top: 12px;
 }
@@ -391,9 +364,7 @@ button {
     margin-left: 8px;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+
 @media (max-width: 900px) {
     .features {
         flex-direction: column;
@@ -424,91 +395,66 @@ button {
     }
 }
 
-/* =========================
-   APPOINTMENTS LIST
-========================= */
-/* ... (existing code for appointments-section) ... */
+
 
 .appointment-card {
     display: flex;
     justify-content: space-between;
-    align-items: center; /* Vertically align items */
+    align-items: center; 
     padding: 10px;
     border-radius: 10px;
     background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
     border: 1px solid rgba(255,255,255,0.03);
 }
 
-/* Ensure the right side (status and controls) is visible */
 .appointment-card .right {
-    display: flex; /* Make sure controls and status are in a row */
+    display: flex; 
     align-items: center;
-    gap: 10px; /* Space between status badge and buttons */
+    gap: 10px; 
 }
 
-/* Ensure controls div appears */
 .controls {
     display: flex;
-    gap: 6px; /* Space between Approve and Reject buttons */
+    gap: 6px; 
 }
-
-/* Agar aapne .small-btn class add nahi ki hai, toh yeh jodein: */
 .small-btn {
     padding: 6px 10px;
     font-size: 0.85rem;
 }
-
-
-
-
-
-/* =========================
-   CRITICAL FIXES FOR BUTTON CLICK ISSUE
-========================= */
-
-/* 1. Modal ko tab hi dikhao jab usmein se 'hidden' class hat jaaye */
 .modal {
-    /* Ensure the modal is completely off the screen when hidden */
     display: flex; 
-    z-index: 1000; /* Modal ko sabse upar rakhta hai */
+    z-index: 1000; 
 }
 
 .modal.hidden {
-    /* FIX: Jab hidden ho, toh yeh kisi aur element ko block na kare */
-    display: none !important; /* Force hide to prevent blocking clicks */
+    display: none !important; 
 }
 
-/* 2. DASHBOARD TOPBAR ki z-index badha den, taki button modal ke neeche na dabe */
 .topbar {
     z-index: 10; 
-    position: relative; /* z-index ke liye position dena zaroori hai */
+    position: relative; 
 }
 
-/* 3. BUTTONS ko sabse upar rakhein */
 .actions button {
     z-index: 20; 
     position: relative;
 }
 
-/* Ensure the action buttons are clickable above everything else */
 .topbar {
-    z-index: 1002; /* Sabse upar */
-    position: relative; /* Z-Index ke liye zaroori */
+    z-index: 1002; 
+    position: relative; 
 }
 .actions button {
-    z-index: 1003; /* Button ko sabse aage rakho */
+    z-index: 1003; 
     position: relative;
 }
 
-/* Modal ka display fix, takleef dene waale elements hat jaayein */
 .modal.hidden {
-    display: none !important; /* Forcefully hatao */
+    display: none !important; 
     visibility: hidden !important;
 }
 
-/* =========================
-   DASHBOARD TOPBAR
-========================= */
+
 .topbar {
     display: flex;
     align-items: center;
@@ -524,17 +470,14 @@ button {
     align-items: center;
 }
 
-/* DELETED: .avatar style has been removed */
 
 .display-name {
-    /* FIX 1: Font size badhaya */
     font-weight: 700;
-    font-size: 1.4rem; /* Naam ko bada aur prominent kiya */
-    margin-bottom: 2px; /* Email se thoda space diya */
+    font-size: 1.4rem; 
+    margin-bottom: 2px; 
 }
 
 .display-email {
-    /* FIX 2: Email ka size thoda chhota rakha */
     font-size: 0.95rem; 
     color: var(--muted);
 }
@@ -542,6 +485,5 @@ button {
 .display-role {
     font-size: 0.85rem;
     color: var(--muted);
-    /* Topbar ke structure ko theek kiya */
     margin-top: 4px;
 }

@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Smart Mentor — Student & Teacher Booking Appointment</title>
 
-  <!-- Link to CSS (I will give the style.css next) -->
   <link rel="stylesheet" href="style.css" />
 
-  <!-- Firebase SDKs will be loaded in app.js/firebase-config.js -->
 </head>
 <body>
   <main id="app" class="container">
-    <!-- HEADER -->
     <header class="header">
       <h1 class="brand">Smart Mentor</h1>
       <nav class="nav">
@@ -22,7 +19,6 @@
       </nav>
     </header>
 
-    <!-- LANDING / AUTH SECTION -->
     <section id="landing" class="panel">
       <div class="hero">
         <h2>Personalized mentorship — mood-aware booking</h2>
@@ -32,14 +28,12 @@
       <div class="auth-card">
         <h3>Get started</h3>
 
-        <!-- Role selection (student / teacher / admin) at register -->
         <div id="role-select" class="role-select">
           <label><input type="radio" name="role" value="student" checked /> Student</label>
           <label><input type="radio" name="role" value="teacher" /> Teacher</label>
           <label><input type="radio" name="role" value="admin" /> Admin</label>
         </div>
 
-        <!-- Register / Login Forms simplified (JS will toggle behavior) -->
         <div class="form-row">
           <input id="nameInput" type="text" placeholder="Full name (for register)" />
           <input id="emailInput" type="email" placeholder="Email" />
@@ -71,7 +65,6 @@
       </section>
     </section>
 
-    <!-- DASHBOARD (visible after login) -->
     <section id="dashboard" class="panel hidden" aria-live="polite">
       <div class="topbar">
         <div class="user-info">
@@ -89,21 +82,17 @@
         </div>
       </div>
 
-      <!-- Motivation Card -->
       <section id="motivationCard" class="motivation-card">
         <div id="motivationQuote" class="quote">Loading today's motivation…</div>
         <div id="motivationMeta" class="meta">—</div>
       </section>
 
-      <!-- STUDENT VIEW -->
       <section id="studentView" class="role-panel hidden">
         <h2>Student Dashboard</h2>
 
-        <!-- Mood input -->
         <div class="mood-box">
           <label for="moodText">How are you feeling right now?</label>
           <div id="moodEmojis" class="emoji-row">
-            <!-- JS will add buttons with values: sad, stressed, neutral, happy, confident -->
             <button class="emoji-btn" data-mood="sad">😔</button>
             <button class="emoji-btn" data-mood="stressed">😟</button>
             <button class="emoji-btn selected" data-mood="neutral">🙂</button>
@@ -115,7 +104,6 @@
           <button id="saveMoodBtn">Save Mood</button>
         </div>
 
-        <!-- Booking form -->
         <div class="booking-card">
           <h3>Book a Teacher</h3>
 
@@ -138,24 +126,20 @@
           <button id="bookBtn" class="primary">Request Booking</button>
         </div>
 
-        <!-- Student appointments list -->
         <div class="appointments-section">
           <h3>Your appointments</h3>
           <div id="studentAppointments" class="appointments-list"></div>
         </div>
 
-        <!-- Student analytics (canvas) -->
         <!-- <div class="analytics">
           <h3>Mood Trend</h3>
           <canvas id="moodChart" width="600" height="200"></canvas>
         </div> -->
       </section>
 
-      <!-- TEACHER VIEW -->
       <section id="teacherView" class="role-panel hidden">
         <h2>Teacher Dashboard</h2>
 
-        <!-- Availability management -->
         <div class="availability-card">
           <h3>Manage Availability</h3>
           <label for="availDate">Date</label>
@@ -169,20 +153,17 @@
           <div id="teacherSlots" class="slots-list"></div>
         </div>
 
-        <!-- Incoming bookings -->
         <div class="appointments-section">
           <h3>Incoming requests</h3>
           <div id="teacherAppointments" class="appointments-list"></div>
         </div>
 
-        <!-- Student mood quick glance -->
         <div class="mood-overview">
           <h3>Student Mood Snapshot</h3>
           <div id="studentMoodList"></div>
         </div>
       </section>
 
-      <!-- ADMIN VIEW -->
       <section id="adminView" class="role-panel hidden">
         <h2>Admin Panel</h2>
         <div id="adminStats" class="admin-stats">
@@ -196,7 +177,6 @@
       </section>
     </section>
 
-    <!-- PROFILE MODAL (hidden) -->
     <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="modal-content">
         <h3>Edit Profile</h3>
@@ -213,12 +193,10 @@
       </div>
     </div>
 
-    <!-- Simple toast / notifications area -->
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   </main>
 
-  <!-- Templates (JS will clone these for lists) -->
   <template id="appointmentTpl">
     <article class="appointment-card">
       <div class="left">
@@ -239,7 +217,6 @@
     </div>
   </template>
 
-  <!-- Firebase config and main JS (I will provide firebase-config.js then app.js) -->
   <script src="firebase-config.js" type="module" defer></script>
   <script src="script.js" type="module" defer></script>
 </body>
