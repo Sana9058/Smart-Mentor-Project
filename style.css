@@ -1,0 +1,547 @@
+/* =========================
+   VARIABLES & RESET
+========================= */
+:root {
+    --bg: #0f1724;
+    --card: rgba(255, 255, 255, 0.04);
+    --glass: rgba(255, 255, 255, 0.06);
+    --muted: rgba(255, 255, 255, 0.65);
+    --accent: #7c3aed;
+    --accent-2: #06b6d4;
+    --success: #10b981;
+    --danger: #ef4444;
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-blur: 8px;
+    --radius: 14px;
+    --max-width: 1100px;
+    --shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body, #app {
+    height: 100%;
+}
+
+body {
+    background: radial-gradient(1000px 400px at 10% 10%, rgba(124,58,237,0.12), transparent 10%), radial-gradient(800px 300px at 90% 80%, rgba(6,182,212,0.06), transparent 10%), var(--bg);
+    color: #e6eef8;
+    line-height: 1.35;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    font-size: 1.6rem;
+    letter-spacing: 0.6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    backdrop-filter: blur(var(--glass-blur));
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================
+   PANELS
+========================= */
+.panel {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--glass-border);
+}
+
+.hidden {
+    display: none;
+}
+
+/* =========================
+   HERO & AUTH
+========================= */
+.hero {
+    padding: 10px 0 18px;
+}
+
+.hero h2 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.auth-card {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.role-select {
+    display: flex;
+    gap: 12px;
+    color: var(--muted);
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.form-row input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.04);
+    background: transparent;
+    color: inherit;
+    min-width: 200px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+    cursor: pointer;
+    font-weight: 600;
+    border: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: white;
+    box-shadow: 0 8px 24px rgba(124,58,237,0.12);
+}
+
+.danger {
+    background: linear-gradient(90deg,#ef4444,#f97316);
+    color: white;
+}
+
+.oauth {
+    background: transparent;
+    border: 1px dashed rgba(255,255,255,0.06);
+    color: var(--muted);
+}
+
+/* =========================
+   FEATURES
+========================= */
+.features {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.features article {
+    background: var(--card);
+    padding: 12px;
+    border-radius: 10px;
+    flex: 1 1 200px;
+    border: 1px solid rgba(255,255,255,0.02);
+}
+
+.features h4 {
+    margin-bottom: 6px;
+}
+
+/* =========================
+   DASHBOARD TOPBAR
+========================= */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(255,255,255,0.02);
+}
+
+.user-info {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.06);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+}
+
+.display-name {
+    font-weight: 700;
+}
+
+.display-email {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.display-role {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* =========================
+   MOTIVATION CARD
+========================= */
+.motivation-card {
+    margin-top: 14px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.quote {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+/* =========================
+   STUDENT VIEW
+========================= */
+.role-card {
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--glass);
+}
+
+.mood-box {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    border: 1px solid rgba(255,255,255,0.02);
+}
+
+.emoji-row {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.emoji-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    cursor: pointer;
+}
+
+.emoji-btn.selected {
+    border-color: rgba(124,58,237,0.9);
+    box-shadow: 0 6px 18px rgba(124,58,237,0.08);
+    transform: translateY(-2px);
+}
+
+#moodText {
+    width: 100%;
+    min-height: 64px;
+    padding: 10px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.03);
+    color: inherit;
+}
+
+/* =========================
+   BOOKING CARD
+========================= */
+.booking-card {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.12), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.02);
+}
+
+.booking-card input, .booking-card select {
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.03);
+    background: transparent;
+    color: inherit;
+    margin: 8px 0;
+}
+
+/* =========================
+   APPOINTMENTS LIST
+========================= */
+.appointments-section {
+    margin-top: 12px;
+}
+
+.appointments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.appointment-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.appointment-card .who {
+    font-weight: 700;
+}
+
+.appointment-card .meta {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.status {
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+.status.pending {
+    background: rgba(255,184,0,0.12);
+    color: #ffb86b;
+}
+
+.status.approved {
+    background: rgba(16,185,129,0.08);
+    color: var(--success);
+}
+
+.status.rejected {
+    background: rgba(239,68,68,0.06);
+    color: var(--danger);
+}
+
+.controls button {
+    margin-left: 8px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+    .features {
+        flex-direction: column;
+    }
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .user-info {
+        gap: 8px;
+    }
+    .avatar {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 12px;
+    }
+    .brand {
+        font-size: 1.2rem;
+    }
+    .form-row input {
+        min-width: 140px;
+    }
+}
+
+/* =========================
+   APPOINTMENTS LIST
+========================= */
+/* ... (existing code for appointments-section) ... */
+
+.appointment-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Vertically align items */
+    padding: 10px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Ensure the right side (status and controls) is visible */
+.appointment-card .right {
+    display: flex; /* Make sure controls and status are in a row */
+    align-items: center;
+    gap: 10px; /* Space between status badge and buttons */
+}
+
+/* Ensure controls div appears */
+.controls {
+    display: flex;
+    gap: 6px; /* Space between Approve and Reject buttons */
+}
+
+/* Agar aapne .small-btn class add nahi ki hai, toh yeh jodein: */
+.small-btn {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+
+
+
+
+
+/* =========================
+   CRITICAL FIXES FOR BUTTON CLICK ISSUE
+========================= */
+
+/* 1. Modal ko tab hi dikhao jab usmein se 'hidden' class hat jaaye */
+.modal {
+    /* Ensure the modal is completely off the screen when hidden */
+    display: flex; 
+    z-index: 1000; /* Modal ko sabse upar rakhta hai */
+}
+
+.modal.hidden {
+    /* FIX: Jab hidden ho, toh yeh kisi aur element ko block na kare */
+    display: none !important; /* Force hide to prevent blocking clicks */
+}
+
+/* 2. DASHBOARD TOPBAR ki z-index badha den, taki button modal ke neeche na dabe */
+.topbar {
+    z-index: 10; 
+    position: relative; /* z-index ke liye position dena zaroori hai */
+}
+
+/* 3. BUTTONS ko sabse upar rakhein */
+.actions button {
+    z-index: 20; 
+    position: relative;
+}
+
+/* Ensure the action buttons are clickable above everything else */
+.topbar {
+    z-index: 1002; /* Sabse upar */
+    position: relative; /* Z-Index ke liye zaroori */
+}
+.actions button {
+    z-index: 1003; /* Button ko sabse aage rakho */
+    position: relative;
+}
+
+/* Modal ka display fix, takleef dene waale elements hat jaayein */
+.modal.hidden {
+    display: none !important; /* Forcefully hatao */
+    visibility: hidden !important;
+}
+
+/* =========================
+   DASHBOARD TOPBAR
+========================= */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(255,255,255,0.02);
+}
+
+.user-info {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* DELETED: .avatar style has been removed */
+
+.display-name {
+    /* FIX 1: Font size badhaya */
+    font-weight: 700;
+    font-size: 1.4rem; /* Naam ko bada aur prominent kiya */
+    margin-bottom: 2px; /* Email se thoda space diya */
+}
+
+.display-email {
+    /* FIX 2: Email ka size thoda chhota rakha */
+    font-size: 0.95rem; 
+    color: var(--muted);
+}
+
+.display-role {
+    font-size: 0.85rem;
+    color: var(--muted);
+    /* Topbar ke structure ko theek kiya */
+    margin-top: 4px;
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Mentor — Student & Teacher Booking Appointment</title>
+
+  <!-- Link to CSS (I will give the style.css next) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Firebase SDKs will be loaded in app.js/firebase-config.js -->
+</head>
+<body>
+  <main id="app" class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <h1 class="brand">Smart Mentor</h1>
+      <nav class="nav">
+        <button id="nav-landing" class="nav-btn">Home</button>
+        <button id="nav-dashboard" class="nav-btn hidden">Dashboard</button>
+        <button id="nav-admin" class="nav-btn hidden">Admin</button>
+      </nav>
+    </header>
+
+    <!-- LANDING / AUTH SECTION -->
+    <section id="landing" class="panel">
+      <div class="hero">
+        <h2>Personalized mentorship — mood-aware booking</h2>
+        <p>Book teacher slots that match your mood and energy. Unique blend of mental-check + mentoring.</p>
+      </div>
+
+      <div class="auth-card">
+        <h3>Get started</h3>
+
+        <!-- Role selection (student / teacher / admin) at register -->
+        <div id="role-select" class="role-select">
+          <label><input type="radio" name="role" value="student" checked /> Student</label>
+          <label><input type="radio" name="role" value="teacher" /> Teacher</label>
+          <label><input type="radio" name="role" value="admin" /> Admin</label>
+        </div>
+
+        <!-- Register / Login Forms simplified (JS will toggle behavior) -->
+        <div class="form-row">
+          <input id="nameInput" type="text" placeholder="Full name (for register)" />
+          <input id="emailInput" type="email" placeholder="Email" />
+          <input id="passwordInput" type="password" placeholder="Password (min 6 chars)" />
+        </div>
+
+        <div class="form-actions">
+          <button id="registerBtn">Register</button>
+          <button id="loginBtn">Login</button>
+          <!-- <button id="googleBtn" class="oauth">Continue with Google</button> -->
+        </div>
+
+        <p class="small">Tip: Register as Teacher to create availability and accept students.</p>
+      </div>
+
+      <section class="features">
+        <article>
+          <h4>Mood Scanner</h4>
+          <p>Students choose their mood, and booking suggestions adapt automatically.</p>
+        </article>
+        <article>
+          <h4>Real-time bookings</h4>
+          <p>Teachers approve/reject; updates show instantly for students.</p>
+        </article>
+        <article>
+          <h4>Motivation cards</h4>
+          <p>Daily dynamic motivational cards are shown on login.</p>
+        </article>
+      </section>
+    </section>
+
+    <!-- DASHBOARD (visible after login) -->
+    <section id="dashboard" class="panel hidden" aria-live="polite">
+      <div class="topbar">
+        <div class="user-info">
+          <!-- <img id="avatarPreview" class="avatar" src="" alt="avatar" /> -->
+          <div>
+            <div id="displayName" class="display-name">—</div>
+            <div id="displayEmail" class="display-email">—</div>
+            <div id="displayRole" class="display-role">—</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="logoutBtn" class="danger">Logout</button>
+          <!-- <button id="profileBtn">Edit Profile</button> -->
+        </div>
+      </div>
+
+      <!-- Motivation Card -->
+      <section id="motivationCard" class="motivation-card">
+        <div id="motivationQuote" class="quote">Loading today's motivation…</div>
+        <div id="motivationMeta" class="meta">—</div>
+      </section>
+
+      <!-- STUDENT VIEW -->
+      <section id="studentView" class="role-panel hidden">
+        <h2>Student Dashboard</h2>
+
+        <!-- Mood input -->
+        <div class="mood-box">
+          <label for="moodText">How are you feeling right now?</label>
+          <div id="moodEmojis" class="emoji-row">
+            <!-- JS will add buttons with values: sad, stressed, neutral, happy, confident -->
+            <button class="emoji-btn" data-mood="sad">😔</button>
+            <button class="emoji-btn" data-mood="stressed">😟</button>
+            <button class="emoji-btn selected" data-mood="neutral">🙂</button>
+            <button class="emoji-btn" data-mood="happy">😊</button>
+            <button class="emoji-btn" data-mood="confident">😎</button>
+          </div>
+
+          <textarea id="moodText" placeholder="Write a short note about how you feel (optional)"></textarea>
+          <button id="saveMoodBtn">Save Mood</button>
+        </div>
+
+        <!-- Booking form -->
+        <div class="booking-card">
+          <h3>Book a Teacher</h3>
+
+          <label for="subjectSelect">Subject / Topic</label>
+          <input id="subjectInput" type="text" placeholder="e.g., Java DSA, React, Database">
+
+          <label for="teacherSelect">Choose Teacher</label>
+          <select id="teacherSelect">
+            <option value="">Loading teachers…</option>
+          </select>
+
+          <label for="dateInput">Choose date</label>
+          <input id="dateInput" type="date" />
+
+          <label for="slotSelect">Choose time slot</label>
+          <select id="slotSelect">
+            <option value="">Choose a date first</option>
+          </select>
+
+          <button id="bookBtn" class="primary">Request Booking</button>
+        </div>
+
+        <!-- Student appointments list -->
+        <div class="appointments-section">
+          <h3>Your appointments</h3>
+          <div id="studentAppointments" class="appointments-list"></div>
+        </div>
+
+        <!-- Student analytics (canvas) -->
+        <!-- <div class="analytics">
+          <h3>Mood Trend</h3>
+          <canvas id="moodChart" width="600" height="200"></canvas>
+        </div> -->
+      </section>
+
+      <!-- TEACHER VIEW -->
+      <section id="teacherView" class="role-panel hidden">
+        <h2>Teacher Dashboard</h2>
+
+        <!-- Availability management -->
+        <div class="availability-card">
+          <h3>Manage Availability</h3>
+          <label for="availDate">Date</label>
+          <input id="availDate" type="date" />
+          <label for="availFrom">From</label>
+          <input id="availFrom" type="time" />
+          <label for="availTo">To</label>
+          <input id="availTo" type="time" />
+          <button id="addSlotBtn">Add Slot</button>
+
+          <div id="teacherSlots" class="slots-list"></div>
+        </div>
+
+        <!-- Incoming bookings -->
+        <div class="appointments-section">
+          <h3>Incoming requests</h3>
+          <div id="teacherAppointments" class="appointments-list"></div>
+        </div>
+
+        <!-- Student mood quick glance -->
+        <div class="mood-overview">
+          <h3>Student Mood Snapshot</h3>
+          <div id="studentMoodList"></div>
+        </div>
+      </section>
+
+      <!-- ADMIN VIEW -->
+      <section id="adminView" class="role-panel hidden">
+        <h2>Admin Panel</h2>
+        <div id="adminStats" class="admin-stats">
+          <div id="mostStressed" class="stat">Most stressed student: —</div>
+          <div id="mostActiveTeacher" class="stat">Most active teacher: —</div>
+          <div id="totalBookings" class="stat">Total bookings: 0</div>
+        </div>
+
+        <h3>All Appointments</h3>
+        <div id="allAppointments" class="appointments-list"></div>
+      </section>
+    </section>
+
+    <!-- PROFILE MODAL (hidden) -->
+    <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-content">
+        <h3>Edit Profile</h3>
+        <label for="profileName">Name</label>
+        <input id="profileName" type="text" />
+        <label for="profileDept">Department / Subject</label>
+        <input id="profileDept" type="text" />
+        <label for="avatarUpload">Avatar (optional)</label>
+        <input id="avatarUpload" type="file" accept="image/*" />
+        <div class="modal-actions">
+          <button id="saveProfileBtn" class="primary">Save</button>
+          <button id="closeProfileBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simple toast / notifications area -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <!-- Templates (JS will clone these for lists) -->
+  <template id="appointmentTpl">
+    <article class="appointment-card">
+      <div class="left">
+        <div class="who"></div>
+        <div class="meta"></div>
+      </div>
+      <div class="right">
+        <div class="status"></div>
+        <div class="controls"></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="slotTpl">
+    <div class="slot-item">
+      <span class="slot-time">09:00 - 09:30</span>
+      <button class="remove-slot">Remove</button>
+    </div>
+  </template>
+
+  <!-- Firebase config and main JS (I will provide firebase-config.js then app.js) -->
+  <script src="firebase-config.js" type="module" defer></script>
+  <script src="script.js" type="module" defer></script>
+</body>
+</html>
+
+
+
+
