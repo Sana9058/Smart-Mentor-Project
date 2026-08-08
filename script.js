@@ -40,6 +40,7 @@ const availFromInput = document.getElementById('availFrom');
 const availToInput = document.getElementById('availTo');
 const addSlotBtn = document.getElementById('addSlotBtn');
 const teacherSlotsContainer = document.getElementById('teacherSlots');
+const studentMoodList = document.getElementById('studentMoodList');
 const toast = document.getElementById('toast');
 
 const moodEmojisContainer = document.getElementById('moodEmojis');
@@ -251,6 +252,7 @@ function loadTeacherFeatures() {
     availDateInput.min = getTodayDateString();
     loadTeacherAvailability();
     loadTeacherAppointments();
+    loadStudentMoods();
 }
 
 addSlotBtn.addEventListener('click', async () => {
@@ -650,4 +652,47 @@ async function loadStudentAppointments() {
 
     const appointmentElements = await Promise.all(promises);
     appointmentElements.forEach(el => studentAppointmentsContainer.appendChild(el));
+}
+
+async function loadStudentMoods() {
+
+    if (!currentUser || currentUserRole !== "teacher") return;
+
+    studentMoodList.innerHTML = "Loading moods...";
+
+    try {
+
+        const moodSnapshot = await getDocs(collection(db, "moods"));
+
+        studentMoodList.innerHTML = "";
+
+        if (moodSnapshot.empty) {
+            studentMoodList.innerHTML = "<p>No moods found.</p>";
+            return;
+        }
+
+        for (const moodDoc of moodSnapshot.docs) {
+
+            const mood = moodDoc.data();
+
+            const studentSnap = await getDoc(doc(db, "users", mood.studentId));
+
+            const studentName = studentSnap.exists()
+                ? studentSnap.data().name
+                : "Unknown Student";
+
+            studentMoodList.innerHTML += `
+                <div class="appointment-card">
+                    <strong>${studentName}</strong><br>
+                    Mood: ${mood.mood}<br>
+                    Note: ${mood.note || "No note"}<br>
+                </div>
+            `;
+        }
+
+    } catch (error) {
+        console.error(error);
+        studentMoodList.innerHTML = "Error loading moods.";
+    }
+
 }
