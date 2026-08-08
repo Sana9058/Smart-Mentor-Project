@@ -40,22 +40,28 @@ This project showcases **full-stack development skills**, **complex role-based a
 ## 📸 Screenshots
 
 ### 🏠 Home Page
+
 ![Home](assets/screenshots/home.png)
 
 ### 🔐 Login
+
 ![Login](assets/screenshots/login.png)
 
-### 👤 Student Dashboard
-![Student Dashboard](assets/screenshots/student-dashboard.png)
+### 🎓 Student Dashboard
+
+![Student Dashboard](assets/screenshots/studentDashboard.png)
 
 ### 👨‍🏫 Teacher Dashboard
-![Teacher Dashboard](assets/screenshots/teacher-dashboard.png)
+
+![Teacher Dashboard](assets/screenshots/teacherDashboard.png)
+
+### 👨‍💼 Admin Dashboard
+
+![Admin Dashboard](assets/screenshots/adminDashboard.png)
 
 ### 📅 Appointment Booking
-![Appointment](assets/screenshots/appointment.png)
 
-### 😊 Mood Tracker
-![Mood Tracker](assets/screenshots/mood-tracker.png)
+![Booking](assets/screenshots/booking.png)
 
 ---
 
